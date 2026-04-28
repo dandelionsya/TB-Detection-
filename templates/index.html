@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TB X-ray Detection System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 20px;
+        }
+
+        .results {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>TB X-ray Detection System (ResNet50 + Grad-CAM)</h1>
+
+    <!-- UPLOAD -->
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+
+    <div class="container">
+
+        <h2>🧠 Result: {{ result }}</h2>
+        <h3>📊 Confidence: {{ confidence }}%</h3>
+
+        <div class="results">
+
+            <!-- ORIGINAL IMAGE -->
+            <div class="box">
+                <h3>Original X-ray</h3>
+                <img src="{{ image }}">
+            </div>
+
+            <!-- HEATMAP -->
+            <div class="box">
+                <h3>Grad-CAM Heatmap</h3>
+                <img src="{{ cam_image }}">
+            </div>
+
+            <div class="box">
+                <h3>Suspected TB Area</h3>
+                <img src="{{ circle_image }}">
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</body>
+</html>
